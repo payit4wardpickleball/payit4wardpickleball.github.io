@@ -120,7 +120,7 @@
       /* no photos yet — show three friendly placeholders */
       [
         ["📷", "Photos coming soon", "Drop images into assets/gallery/ and list them in assets/js/gallery-config.js"],
-        ["🏓", "Clinics & group sessions", "This slot is ready for your court photos"],
+        ["🏓", "Lessons & group sessions", "This slot is ready for your court photos"],
         ["🏆", "Student milestones", "Add a caption with each picture"]
       ].forEach(function (ph, i) {
         var slide = document.createElement("div");
