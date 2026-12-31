@@ -538,19 +538,18 @@ strong { color: var(--ink); }
 /* ==========================================================================
    Reviews
    ========================================================================== */
-/* Conveyor belt: the cards are repeated three times and the track slides by
-   exactly one set, so the loop has no visible seam. */
-.belt { overflow: hidden; padding-block: 6px; }
-.belt__track {
-  display: flex;
-  align-items: stretch;
-  width: max-content;
-  animation: belt var(--belt-time, 45s) linear infinite;
+/* Conveyor belt: two cards side by side (one on phones), moving along one card
+   at a time. It is a normal scroller, so it can also be swiped. The cards are
+   listed twice so the loop never runs out. */
+.belt {
+  width: min(100% - 40px, 960px);
+  margin-inline: auto;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
-.belt:hover .belt__track,
-.belt:has(:focus-visible) .belt__track,
-.belt.is-paused .belt__track { animation-play-state: paused; }
-@keyframes belt { to { transform: translateX(calc(-100% / 3)); } }
+.belt::-webkit-scrollbar { display: none; }
+.belt__track { display: flex; align-items: stretch; gap: 24px; }
 .belt__controls { text-align: center; margin: 22px 0 0; }
 
 .review {
@@ -558,14 +557,17 @@ strong { color: var(--ink); }
   flex: 0 0 auto;
   display: flex;
   flex-direction: column;
-  width: min(420px, 86vw);
-  margin: 0 24px 0 0;
+  width: calc((100% - 24px) / 2);
+  margin: 0;
+  scroll-snap-align: start;
   padding: 28px;
   border-radius: var(--r-lg);
   background: #fff;
   border: 1px solid var(--paper-3);
   box-shadow: var(--shadow-sm);
 }
+@media (max-width: 760px) { .review { width: 100%; } }
+
 /* photo box on the right; the text wraps around it */
 .review__photo {
   float: right;
@@ -1361,8 +1363,6 @@ a.contact-card:hover { border-color: var(--blue); box-shadow: var(--shadow-md); 
     scroll-behavior: auto !important;
   }
   .reveal { opacity: 1; transform: none; }
-  /* no motion: the belt becomes a row you scroll by hand */
-  .belt { overflow-x: auto; }
-  .belt__track { animation: none; }
+  /* no motion: the belt only moves when swiped */
   .belt [data-copy], .belt__controls { display: none; }
 }

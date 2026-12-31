@@ -247,7 +247,7 @@
     var list = Array.isArray(window.P4W_REVIEWS) ? window.P4W_REVIEWS : [];
     if (!belt || !list.length) return;
 
-    var COPIES = 3, SECONDS_PER_CARD = 9;
+    var COPIES = 2, STEP_MS = 5000;
 
     function el(tag, cls, text) {
       var n = document.createElement(tag);
@@ -290,7 +290,6 @@
 
     /* ---- the cards ---- */
     var track = el("div", "belt__track");
-    track.style.setProperty("--belt-time", list.length * SECONDS_PER_CARD + "s");
     for (var c = 0; c < COPIES; c++) {
       list.forEach(function (r, i) {
         var card = el("figure", "review");
@@ -338,23 +337,32 @@
     }
     belt.appendChild(track);
 
-    /* keyboard: bring the focused card into view */
-    belt.addEventListener("focusin", function (e) {
-      if (!e.target.matches(":focus-visible")) return;
-      var card = e.target.closest(".review");
-      var anim = track.getAnimations && track.getAnimations()[0];
-      if (!card || !anim) return;
-      belt.scrollLeft = 0;
-      anim.currentTime = list.length * SECONDS_PER_CARD * 1000 *
-        (card.offsetLeft - track.offsetLeft) / (track.scrollWidth / COPIES);
-    });
+    /* ---- move along one card at a time ---- */
+    var cards = track.children;
+    var stopped = false;
+    function advance() {
+      if (stopped || document.hidden || box.open ||
+          belt.matches(":hover") || belt.querySelector(":focus-visible")) return;
+      var step = cards[1].offsetLeft - cards[0].offsetLeft;
+      var oneSet = step * list.length;
+      var at = Math.round(belt.scrollLeft / step) * step;
+      if (at >= oneSet - 1) {            // on the second copy: hop back unseen
+        at -= oneSet;
+        belt.scrollTo({ left: at, behavior: "instant" });
+      }
+      belt.scrollTo({ left: at + step, behavior: "smooth" });
+    }
+    if (list.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setInterval(advance, STEP_MS);
+    }
 
     /* pause button, for touch screens and anyone who finds motion distracting */
     var row = el("p", "belt__controls");
     var pause = el("button", "belt__pause", "Pause reviews");
     pause.type = "button";
     pause.addEventListener("click", function () {
-      pause.textContent = belt.classList.toggle("is-paused") ? "Play reviews" : "Pause reviews";
+      stopped = !stopped;
+      pause.textContent = stopped ? "Play reviews" : "Pause reviews";
     });
     row.appendChild(pause);
     belt.after(row);
