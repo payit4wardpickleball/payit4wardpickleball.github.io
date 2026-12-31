@@ -123,19 +123,19 @@ just your domain (e.g. `payit4ward.com`), then point the domain's DNS at GitHub.
 Everything is plain HTML — open a file, find the text, change it, save.
 
 - **Phone number:** search all files for `917-459-8600` and `+19174598600`
-- **Reviews:** in the `<section id="reviews">` block of `index.html` (and repeated
-  near the bottom of `about.html`). Copy an existing `<figure class="review">`
-  block to add a third.
+- **Reviews:** `assets/js/reviews-config.js`. Copy a block to add one. The homepage
+  and Coach Kai page both read it, show the first two sentences on the moving
+  belt, and open the rest from "Read full review". Set `photo` to fill the picture box.
+- **Font:** Bookman Demi everywhere, from `assets/fonts/bookman-demi.woff2`.
 - **Lessons:** `programs.html` holds the two options (individual and small
   group), the assessment, and the "ways to give back" cards.
-- **The free / pay-it-forward message:** appears in the dark `freebar` block on
+- **The free / pay-it-forward message:** appears in the `freebar` block on
   both `index.html` and `programs.html`, and in the FAQ.
-- **Colors:** `assets/css/styles.css`, the `:root` block at the very top. The
-  palette is taken from the logo — `--lime` is the ball yellow `#EFD335`,
-  `--coral` is the sky blue `#2BA3EE`, `--teal` is the forest green `#3F7A20`,
-  and `--ink` is the near-black green background. Change them there and the
-  whole site follows. (The variable names are historical; the values are what
-  matter.)
+- **Colors:** `assets/css/styles.css`, the `:root` block at the very top. White is
+  the main color; `--blue` / `--blue-soft` (light blue) and `--yellow` /
+  `--yellow-soft` are the accents and section backdrops. Change them there and the
+  whole site follows. Avoid blending blue into yellow in a gradient: it turns green.
+- **Announcement bar:** the `topbar` line above the header on every page.
 
 ---
 
@@ -159,6 +159,8 @@ Then open <http://localhost:8000>. (Opening the HTML files directly also works.)
 │   ├── js/main.js              preloader, nav, carousel, quiz, form
 │   ├── js/gallery-config.js    ← the photo list you edit
 │   ├── js/quiz-config.js       ← the 5 questions and scoring
+│   ├── js/reviews-config.js    ← student reviews
+│   ├── fonts/                  Bookman Demi
 │   ├── img/                    logo.png, tagline.png, ball.svg, coach photo
 │   └── gallery/                ← drop photos here
 ├── .nojekyll                   tells GitHub Pages to serve files as-is

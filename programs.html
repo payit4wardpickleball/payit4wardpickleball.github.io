@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lessons — Pay It 4Ward Pickleball Academy</title>
 <meta name="description" content="Free pickleball coaching with Kai Chen: individual lessons and small group sessions. Take the 5-question self-assessment to find your starting level.">
-<meta name="theme-color" content="#0C1B12">
+<meta name="theme-color" content="#FFFFFF">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lessons — Pay It 4Ward Pickleball Academy">
@@ -13,9 +13,7 @@
 <meta property="og:image" content="assets/img/logo.png">
 
 <link rel="icon" href="assets/img/logo.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/bookman-demi.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
@@ -30,6 +28,9 @@
     <div class="preloader__word">Pay It 4Ward</div>
   </div>
 </div>
+
+<!-- ========================= ANNOUNCEMENT BAR ======================== -->
+<div class="topbar"><a href="programs.html#giveback">Every lesson is free. Just pay it forward. See how it works</a></div>
 
 <!-- ============================= HEADER ============================== -->
 <header class="site-header" id="siteHeader">
@@ -62,10 +63,81 @@
 
 <section class="pagehero">
   <div class="wrap">
-    <span class="eyebrow">🏓 Lessons</span>
     <h1>Two ways to train</h1>
     <p>One on your own, one with a couple of friends. Both are free &mdash;
        what Kai asks for in return is on this page.</p>
+  </div>
+</section>
+
+<!-- ============================ THE TWO OPTIONS ====================== -->
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="grid grid--programs">
+
+      <div class="program reveal">
+        <h3>Individual lesson</h3>
+        <ul>
+          <li>Free</li>
+          <li>Just you and Kai</li>
+          <li>Every level welcome</li>
+          <li>Starts with 5 quick questions</li>
+          <li>Technique feedback in real time</li>
+          <li>Something specific to practise after</li>
+        </ul>
+        <div class="program__foot"><a class="btn" href="#individual">Learn more</a></div>
+      </div>
+
+      <div class="program program--yellow reveal">
+        <h3>Small group lesson</h3>
+        <ul>
+          <li>Free</li>
+          <li>2&ndash;3 players</li>
+          <li>Bring a partner or friends</li>
+          <li>Live point play</li>
+          <li>Coaching between rallies</li>
+          <li>Doubles positioning and communication</li>
+        </ul>
+        <div class="program__foot"><a class="btn btn--blue" href="#group">Learn more</a></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight" style="padding-top:0">
+  <div class="wrap callout reveal">
+    <h2>Not sure which one fits?</h2>
+    <p>Answer five quick questions. You'll get a starting level and a suggested lesson.</p>
+    <a class="btn" href="#assess">Find my level</a>
+  </div>
+</section>
+
+<!-- =========================== LESSON DETAILS ======================== -->
+<section class="section section--tight" style="padding-top:0">
+  <div class="wrap details">
+    <div class="reveal" id="individual">
+      <h2>Individual lesson</h2>
+      <p>A whole session on your game and nobody else's. It starts with 5 quick
+         questions so Kai knows your level before you step on the court.</p>
+      <ul>
+        <li>Technique broken down with feedback in real time</li>
+        <li>You leave with something specific to practise</li>
+        <li>Every level welcome, including never-held-a-paddle</li>
+      </ul>
+      <a class="btn" href="#assess">Start the 5 questions</a>
+    </div>
+
+    <div class="reveal" id="group">
+      <h2>Small group lesson</h2>
+      <p>Bring a partner or a couple of friends. It's ideal if you already play
+         together and want to stop losing to the same thing.</p>
+      <ul>
+        <li>Live point play with coaching between rallies</li>
+        <li>Doubles positioning, communication, and stacking basics</li>
+        <li>Same coaching, more laughing</li>
+      </ul>
+      <a class="btn btn--ghost" href="contact.html">Ask about a group session</a>
+    </div>
   </div>
 </section>
 
@@ -74,7 +146,6 @@
   <div class="wrap">
     <div class="freebar reveal">
       <div>
-        <span class="eyebrow eyebrow--ghost">How this works</span>
         <h2>Coaching costs <em>nothing</em>.</h2>
         <p>There's no rate card, no session fee, no package to buy. Kai coaches
            because the sport gave him something and he'd rather keep that moving
@@ -94,54 +165,10 @@
   </div>
 </section>
 
-<!-- ============================ THE TWO OPTIONS ====================== -->
-<section class="section section--tight">
-  <div class="wrap">
-    <div class="head head--center reveal">
-      <span class="eyebrow">Pick your setup</span>
-      <h2>Which one fits you?</h2>
-      <p class="lede">Not sure? Take the assessment below and it'll suggest one.</p>
-    </div>
-
-    <div class="grid grid--programs">
-
-      <div class="program program--featured reveal">
-        <span class="program__pill">Open to anyone</span>
-        <h3>Individual lesson</h3>
-        <div class="program__price">Free <small>/ pay it forward</small></div>
-        <ul>
-          <li>Starts with 5 quick questions so Kai knows your level</li>
-          <li>A whole session on your game and nobody else's</li>
-          <li>Technique broken down with feedback in real time</li>
-          <li>You leave with something specific to practise</li>
-          <li>Every level welcome, including never-held-a-paddle</li>
-        </ul>
-        <a class="btn" href="#assess">Start the 5 questions</a>
-      </div>
-
-      <div class="program reveal">
-        <span class="program__pill">2&ndash;3 players</span>
-        <h3>Small group lesson</h3>
-        <div class="program__price">Free <small>/ pay it forward</small></div>
-        <ul>
-          <li>Bring a partner or a couple of friends</li>
-          <li>Live point play with coaching between rallies</li>
-          <li>Doubles positioning, communication, and stacking basics</li>
-          <li>Ideal if you already play together and want to stop losing to the same thing</li>
-          <li>Same coaching, more laughing</li>
-        </ul>
-        <a class="btn btn--ghost" href="contact.html">Ask about a group session</a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
 <!-- ============================== THE QUIZ =========================== -->
-<section class="section section--soft" id="assess">
+<section class="section section--blue" id="assess">
   <div class="wrap">
     <div class="head head--center reveal">
-      <span class="eyebrow">📋 Step one</span>
       <h2>Where's your game right now?</h2>
       <p class="lede">Five questions, about a minute. You'll get a starting level
          and a short list of what to work on &mdash; then you can send it straight
@@ -165,7 +192,6 @@
 <section class="section" id="giveback">
   <div class="wrap">
     <div class="head head--center reveal">
-      <span class="eyebrow">💚 Pay it forward</span>
       <h2>Ways to give back</h2>
       <p class="lede">Pick whatever fits your life. None of these is expected,
          none is tracked, and none of them gates your next lesson.</p>
@@ -201,7 +227,7 @@
       </div>
 
       <div class="give__card reveal">
-        <div class="give__icon give__icon--yellow" aria-hidden="true">🎒</div>
+        <div class="give__icon" aria-hidden="true">🎒</div>
         <h3>Gear &amp; accessories</h3>
         <p>Equipment gets used up fast when it's shared across a lot of students:</p>
         <ul>
@@ -217,10 +243,9 @@
 </section>
 
 <!-- =============================== FAQ =============================== -->
-<section class="section section--soft section--tight">
+<section class="section section--blue section--tight">
   <div class="wrap">
     <div class="head head--center reveal">
-      <span class="eyebrow">❓ Good to know</span>
       <h2>Common questions</h2>
     </div>
     <div class="faq reveal">

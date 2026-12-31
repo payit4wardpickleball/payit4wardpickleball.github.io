@@ -3,11 +3,11 @@
     <radialGradient id="ball-shade" cx="35%" cy="30%" r="75%">
       <stop offset="0" stop-color="#FBF0B8"/>
       <stop offset="55%" stop-color="#EFD335"/>
-      <stop offset="100%" stop-color="#C9A800"/>
+      <stop offset="100%" stop-color="#E3BE1B"/>
     </radialGradient>
   </defs>
   <circle cx="100" cy="100" r="92" fill="url(#ball-shade)"/>
-  <g fill="#3F7A20" opacity=".72">
+  <g fill="#12618F">
     <circle cx="72" cy="52" r="9"/>
     <circle cx="112" cy="44" r="9"/>
     <circle cx="148" cy="72" r="9"/>
@@ -20,5 +20,5 @@
     <circle cx="36" cy="132" r="7"/>
     <circle cx="164" cy="110" r="7"/>
   </g>
-  <circle cx="100" cy="100" r="92" fill="none" stroke="#3F7A20" stroke-opacity=".18" stroke-width="3"/>
+  <circle cx="100" cy="100" r="92" fill="none" stroke="#E3BE1B" stroke-opacity=".6" stroke-width="3"/>
 </svg>

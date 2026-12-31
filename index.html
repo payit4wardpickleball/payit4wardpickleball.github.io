@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pay It 4Ward Pickleball Academy — Coaching with Kai Chen</title>
 <meta name="description" content="Pay It 4Ward is a free pickleball academy run by coach Kai Chen. Patient, personalized coaching — pay it forward to the community instead of paying for lessons.">
-<meta name="theme-color" content="#0C1B12">
+<meta name="theme-color" content="#FFFFFF">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pay It 4Ward Pickleball Academy">
@@ -13,9 +13,7 @@
 <meta property="og:image" content="assets/img/logo.png">
 
 <link rel="icon" href="assets/img/logo.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/bookman-demi.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
@@ -30,6 +28,9 @@
     <div class="preloader__word">Pay It 4Ward</div>
   </div>
 </div>
+
+<!-- ========================= ANNOUNCEMENT BAR ======================== -->
+<div class="topbar"><a href="programs.html#giveback">Every lesson is free. Just pay it forward. See how it works</a></div>
 
 <!-- ============================= HEADER ============================== -->
 <header class="site-header" id="siteHeader">
@@ -62,10 +63,8 @@
 
 <!-- ============================== HERO =============================== -->
 <section class="hero">
-  <div class="hero__court" aria-hidden="true"></div>
   <div class="wrap hero__inner">
     <div>
-      <span class="eyebrow">🏓 Coaching with Kai Chen</span>
       <p class="hero__kicker">Feelin' stuck?</p>
       <h1>Get better at the game you <em>can't stop</em> playing.</h1>
       <p class="hero__lede">
@@ -81,9 +80,9 @@
       </div>
 
       <ul class="hero__stats">
-        <li><span class="dot" style="background:var(--lime)"></span> Always free</li>
-        <li><span class="dot" style="background:var(--teal)"></span> Personalized plans</li>
-        <li><span class="dot" style="background:var(--coral)"></span> All levels, zero judgment</li>
+        <li><span class="dot"></span> Always free</li>
+        <li><span class="dot"></span> Personalized plans</li>
+        <li><span class="dot"></span> All levels, zero judgment</li>
       </ul>
     </div>
 
@@ -94,7 +93,7 @@
           <strong>Ready when you are</strong>
           <span>Call or text to set up your first session</span>
         </div>
-        <a class="btn btn--coral" href="tel:+19174598600" style="padding:11px 18px">Text Kai</a>
+        <a class="btn btn--blue" href="tel:+19174598600">Text Kai</a>
       </div>
     </div>
   </div>
@@ -116,7 +115,6 @@
   <div class="wrap">
     <div class="freebar reveal">
       <div>
-        <span class="eyebrow eyebrow--ghost">The catch (there isn't one)</span>
         <h2>Every lesson is <em>free</em>.</h2>
         <p>No session fee, no packages, no card on file. Kai coaches because the
            sport gave him something, and charging for it was never the point.</p>
@@ -139,58 +137,23 @@
 </section>
 
 <!-- ============================ REVIEWS ============================== -->
-<section class="section section--soft" id="reviews">
+<section class="section section--blue" id="reviews">
   <div class="wrap">
     <div class="head head--center reveal">
-      <span class="eyebrow">⭐ Student reviews</span>
       <h2>What players say after working with Kai</h2>
       <p class="lede">Real words from real students, unedited.</p>
     </div>
 
-    <div class="reviews">
-      <figure class="review reveal" style="margin:0">
-        <div class="review__stars" aria-label="5 out of 5 stars">★★★★★</div>
-        <blockquote class="review__text" style="margin:0">
-          Kai is an amazing coach who meets you where you are, tailoring his
-          instruction to your current skill level and goals. He is encouraging,
-          enthusiastic, patient, and never judgmental. On top of that, he's a lot of
-          fun to work with, which makes every lesson enjoyable.
-        </blockquote>
-        <figcaption class="review__by">
-          <span class="review__avatar" aria-hidden="true">VH</span>
-          <span>
-            <span class="review__name">Vicky H.</span>
-            <span class="review__role">Student</span>
-          </span>
-        </figcaption>
-      </figure>
-
-      <figure class="review reveal" style="margin:0">
-        <div class="review__stars" aria-label="5 out of 5 stars">★★★★★</div>
-        <blockquote class="review__text" style="margin:0">
-          I am sincerely grateful to Kai for so generously sharing his knowledge,
-          experience, and passion for the game. Although I only had four lessons with
-          him, they have made a tremendous impact on my pickleball journey. I feel
-          very fortunate to have met such a professional, patient, enthusiastic, and
-          genuinely caring coach who knows how to help his students grow.
-        </blockquote>
-        <figcaption class="review__by">
-          <span class="review__avatar review__avatar--coral" aria-hidden="true">JC</span>
-          <span>
-            <span class="review__name">Jenna C.</span>
-            <span class="review__role">Student</span>
-          </span>
-        </figcaption>
-      </figure>
-    </div>
   </div>
+
+  <!-- cards come from assets/js/reviews-config.js -->
+  <div class="belt" id="reviewBelt" role="region" aria-label="Student reviews"></div>
 </section>
 
 <!-- =========================== CAROUSEL ============================== -->
 <section class="section" id="photos">
   <div class="wrap">
     <div class="head head--center reveal">
-      <span class="eyebrow">📸 On the court</span>
       <h2>Life at the academy</h2>
       <p class="lede">Clinics, drills, and the people who make it fun.</p>
     </div>
@@ -222,10 +185,9 @@
 </section>
 
 <!-- ======================== WHY / APPROACH =========================== -->
-<section class="section section--dark">
+<section class="section section--yellow">
   <div class="wrap">
     <div class="head head--center reveal">
-      <span class="eyebrow eyebrow--ghost">The approach</span>
       <h2>Coaching that actually sticks</h2>
       <p class="lede">Every session is built around what <em>you</em> want to fix.</p>
     </div>
@@ -238,19 +200,19 @@
            around your level and the goals you actually care about.</p>
       </div>
       <div class="card reveal">
-        <div class="card__icon card__icon--teal">🧠</div>
+        <div class="card__icon card__icon--blue">🧠</div>
         <h3>Understand the why</h3>
         <p>You won't just be told what to do — you'll learn the reasoning behind each
            shot so you can make better decisions mid-rally.</p>
       </div>
       <div class="card reveal">
-        <div class="card__icon card__icon--coral">🤝</div>
+        <div class="card__icon">🤝</div>
         <h3>Patient and encouraging</h3>
         <p>Never judgmental, always enthusiastic. Mistakes are part of the process and
            the court stays a place you want to come back to.</p>
       </div>
       <div class="card reveal">
-        <div class="card__icon card__icon--sun">🚀</div>
+        <div class="card__icon card__icon--blue">🚀</div>
         <h3>Leave with a plan</h3>
         <p>Every lesson ends with something specific to practice, so the improvement
            keeps going after you walk off the court.</p>
@@ -274,7 +236,6 @@
     </div>
 
     <div class="reveal">
-      <span class="eyebrow">👋 Meet your coach</span>
       <h2>Kai Chen</h2>
       <p class="lede">
         Kai picked up a paddle about two years ago and found a passion that quickly
@@ -300,7 +261,6 @@
 <section class="section section--tight">
   <div class="wrap">
     <div class="cta reveal">
-      <span class="eyebrow">🎉 Let's play</span>
       <h2>Your next level is one lesson away</h2>
       <p>Answer five quick questions and Kai will know exactly where to start you.
          Free, like every lesson &mdash; just pay it forward afterwards.</p>
@@ -359,6 +319,7 @@
 </footer>
 
 <script src="assets/js/gallery-config.js"></script>
+<script src="assets/js/reviews-config.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>

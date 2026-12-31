@@ -119,7 +119,7 @@
     } else {
       /* no photos yet — show three friendly placeholders */
       [
-        ["🎾", "Photos coming soon", "Drop images into assets/gallery/ and list them in assets/js/gallery-config.js"],
+        ["📷", "Photos coming soon", "Drop images into assets/gallery/ and list them in assets/js/gallery-config.js"],
         ["🏓", "Clinics & group sessions", "This slot is ready for your court photos"],
         ["🏆", "Student milestones", "Add a caption with each picture"]
       ].forEach(function (ph, i) {
@@ -237,6 +237,127 @@
       fig.appendChild(img);
       grid.appendChild(fig);
     });
+  })();
+
+  /* ================================================================
+     4b. REVIEWS: conveyor belt of cards from assets/js/reviews-config.js
+     ================================================================ */
+  (function reviews() {
+    var belt = $("#reviewBelt");
+    var list = Array.isArray(window.P4W_REVIEWS) ? window.P4W_REVIEWS : [];
+    if (!belt || !list.length) return;
+
+    var COPIES = 3, SECONDS_PER_CARD = 9;
+
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text) n.textContent = text;
+      return n;
+    }
+    function initials(name) {
+      return name.split(/\s+/).map(function (w) { return w[0]; }).join("").toUpperCase();
+    }
+    function firstTwo(text) {
+      var s = text.split(/\n\s*\n/)[0].match(/[^.!?]+[.!?]+(?=\s|$)/g) || [text];
+      return s.slice(0, 2).join("").trim();
+    }
+
+    /* ---- the full review ---- */
+    var box = el("dialog", "review-full");
+    box.setAttribute("aria-labelledby", "reviewFullName");
+    var head = el("div", "review-full__head");
+    var who = el("h3");
+    who.id = "reviewFullName";
+    var close = el("button", "btn", "Close");
+    close.type = "button";
+    var body = el("div", "review-full__body");
+    body.tabIndex = 0;
+    head.appendChild(who); head.appendChild(close);
+    box.appendChild(head); box.appendChild(body);
+    document.body.appendChild(box);
+    close.addEventListener("click", function () { box.close(); });
+    box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
+
+    function open(r) {
+      who.textContent = r.name;
+      body.textContent = "";
+      if (r.title) body.appendChild(el("h4", "", r.title));
+      r.text.split(/\n\s*\n/).forEach(function (p) { body.appendChild(el("p", "", p)); });
+      box.showModal();
+      body.scrollTop = 0;
+    }
+
+    /* ---- the cards ---- */
+    var track = el("div", "belt__track");
+    track.style.setProperty("--belt-time", list.length * SECONDS_PER_CARD + "s");
+    for (var c = 0; c < COPIES; c++) {
+      list.forEach(function (r, i) {
+        var card = el("figure", "review");
+        var stars = el("div", "review__stars", "★★★★★");
+        stars.setAttribute("role", "img");
+        stars.setAttribute("aria-label", "5 out of 5 stars");
+        var top = el("div", "review__top");
+        var pic = el("div", "review__photo");
+        if (r.photo) {
+          var im = el("img");
+          im.src = r.photo;
+          im.alt = c ? "" : "Photo of " + r.name;
+          pic.appendChild(im);
+        } else {
+          pic.textContent = "Photo";
+          pic.setAttribute("aria-hidden", "true");
+        }
+        top.appendChild(pic);
+        top.appendChild(stars);
+
+        var short = firstTwo(r.text);
+        top.appendChild(el("blockquote", "review__text", short));
+        card.appendChild(top);
+        if (short.length < r.text.trim().length) {
+          var more = el("button", "review__more", "Read full review");
+          more.type = "button";
+          more.setAttribute("aria-label", "Read full review from " + r.name);
+          if (c) more.tabIndex = -1;
+          more.addEventListener("click", function () { open(r); });
+          card.appendChild(more);
+        }
+
+        var by = el("figcaption", "review__by");
+        var av = el("span", "review__avatar" + (i % 2 ? " review__avatar--blue" : ""), initials(r.name));
+        av.setAttribute("aria-hidden", "true");
+        var names = el("span");
+        names.appendChild(el("span", "review__name", r.name));
+        names.appendChild(el("span", "review__role", "Student"));
+        by.appendChild(av); by.appendChild(names);
+        card.appendChild(by);
+
+        if (c) { card.setAttribute("aria-hidden", "true"); card.dataset.copy = ""; }
+        track.appendChild(card);
+      });
+    }
+    belt.appendChild(track);
+
+    /* keyboard: bring the focused card into view */
+    belt.addEventListener("focusin", function (e) {
+      if (!e.target.matches(":focus-visible")) return;
+      var card = e.target.closest(".review");
+      var anim = track.getAnimations && track.getAnimations()[0];
+      if (!card || !anim) return;
+      belt.scrollLeft = 0;
+      anim.currentTime = list.length * SECONDS_PER_CARD * 1000 *
+        (card.offsetLeft - track.offsetLeft) / (track.scrollWidth / COPIES);
+    });
+
+    /* pause button, for touch screens and anyone who finds motion distracting */
+    var row = el("p", "belt__controls");
+    var pause = el("button", "belt__pause", "Pause reviews");
+    pause.type = "button";
+    pause.addEventListener("click", function () {
+      pause.textContent = belt.classList.toggle("is-paused") ? "Play reviews" : "Pause reviews";
+    });
+    row.appendChild(pause);
+    belt.after(row);
   })();
 
   /* ================================================================
