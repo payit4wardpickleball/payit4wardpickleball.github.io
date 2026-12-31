@@ -131,6 +131,11 @@ Everything is plain HTML — open a file, find the text, change it, save.
 
 ---
 
+**After editing a CSS or JS file**, change the `?v=...` number on that file's link
+in the HTML pages, so phones load the new version right away.
+
+---
+
 ## Running it locally
 
 ```bash

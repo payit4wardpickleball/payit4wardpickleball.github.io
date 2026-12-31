@@ -264,8 +264,14 @@
     }
 
     /* ---- the full review ---- */
-    var box = el("dialog", "review-full");
+    /* a plain overlay, not <dialog>, so it also opens on older phones */
+    var overlay = el("div", "review-overlay");
+    overlay.hidden = true;
+    var box = el("div", "review-full");
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
     box.setAttribute("aria-labelledby", "reviewFullName");
+    var opener = null;
     var head = el("div", "review-full__head");
     var who = el("h3");
     who.id = "reviewFullName";
@@ -275,17 +281,34 @@
     body.tabIndex = 0;
     head.appendChild(who); head.appendChild(close);
     box.appendChild(head); box.appendChild(body);
-    document.body.appendChild(box);
-    close.addEventListener("click", function () { box.close(); });
-    box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
+    overlay.appendChild(box);
+    document.body.appendChild(overlay);
 
-    function open(r) {
+    function shut() {
+      overlay.hidden = true;
+      document.documentElement.style.overflow = "";
+      if (opener) opener.focus({ preventScroll: true });
+    }
+    close.addEventListener("click", shut);
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) shut(); });
+    overlay.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") shut();
+      if (e.key === "Tab") {             // only two stops: Close and the text
+        e.preventDefault();
+        (document.activeElement === close ? body : close).focus();
+      }
+    });
+
+    function open(r, from) {
+      opener = from;
       who.textContent = r.name;
       body.textContent = "";
       if (r.title) body.appendChild(el("h4", "", r.title));
       r.text.split(/\n\s*\n/).forEach(function (p) { body.appendChild(el("p", "", p)); });
-      box.showModal();
+      overlay.hidden = false;
+      document.documentElement.style.overflow = "hidden";
       body.scrollTop = 0;
+      close.focus({ preventScroll: true });
     }
 
     /* ---- the cards ---- */
@@ -318,7 +341,7 @@
           more.type = "button";
           more.setAttribute("aria-label", "Read full review from " + r.name);
           if (c) more.tabIndex = -1;
-          more.addEventListener("click", function () { open(r); });
+          more.addEventListener("click", function () { open(r, more); });
           card.appendChild(more);
         }
 
@@ -339,10 +362,17 @@
 
     /* ---- move along one card at a time ---- */
     var cards = track.children;
-    var stopped = false;
+    var stopped = false, touchedAt = 0;
+    /* hold still after a touch, so a card never slides away under a finger */
+    ["touchstart", "touchend"].forEach(function (type) {
+      belt.addEventListener(type, function () { touchedAt = Date.now(); }, { passive: true });
+    });
     function advance() {
-      if (stopped || document.hidden || box.open ||
-          belt.matches(":hover") || belt.querySelector(":focus-visible")) return;
+      if (stopped || document.hidden || !overlay.hidden) return;
+      if (Date.now() - touchedAt < 12000) return;
+      if (matchMedia("(hover: hover)").matches && belt.matches(":hover")) return;
+      try { if (belt.querySelector(":focus-visible")) return; }   // keyboard users
+      catch (e) { /* older browsers don't know :focus-visible */ }
       var step = cards[1].offsetLeft - cards[0].offsetLeft;
       var oneSet = step * list.length;
       var at = Math.round(belt.scrollLeft / step) * step;

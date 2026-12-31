@@ -566,7 +566,10 @@ strong { color: var(--ink); }
   border: 1px solid var(--paper-3);
   box-shadow: var(--shadow-sm);
 }
-@media (max-width: 760px) { .review { width: 100%; } }
+@media (max-width: 760px) {
+  .review { width: 100%; }
+  .review .review__more { align-self: stretch; min-height: 48px; text-align: left; }
+}
 
 /* photo box on the right; the text wraps around it */
 .review__photo {
@@ -587,6 +590,7 @@ strong { color: var(--ink); }
 .review__photo img { width: 100%; height: 100%; object-fit: cover; }
 
 .review__more, .belt__pause {
+  touch-action: manipulation;
   align-self: flex-start;
   min-height: 44px;
   margin-bottom: 14px;
@@ -603,17 +607,28 @@ strong { color: var(--ink); }
 .review__more:focus-visible, .belt__pause:focus-visible { outline: 3px solid var(--blue-deep); outline-offset: 3px; }
 
 /* The full review, opened from a card */
+.review-overlay {
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(34, 49, 63, .55);
+}
 .review-full {
-  width: min(680px, calc(100vw - 32px));
-  max-height: min(82vh, 760px);
-  padding: 0;
-  border: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 680px;
+  max-height: 100%;
+  overflow: hidden;
   border-radius: var(--r-xl);
-  color: var(--body);
+  background: #fff;
   box-shadow: 0 24px 70px rgba(34, 49, 63, .35);
 }
-.review-full[open] { display: flex; flex-direction: column; }
-.review-full::backdrop { background: rgba(34, 49, 63, .55); }
+@media (min-width: 761px) { .review-full { max-height: 82vh; } }
 .review-full__head {
   display: flex;
   align-items: center;
@@ -623,8 +638,15 @@ strong { color: var(--ink); }
   background: var(--blue);
 }
 .review-full__head h3 { margin: 0; }
-.review-full__head .btn { padding: 9px 18px; }
-.review-full__body { overflow-y: auto; padding: 24px; }
+.review-full__head .btn { min-height: 44px; padding: 9px 18px; }
+.review-full__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 24px;
+}
 .review-full__body p:last-child { margin-bottom: 0; }
 .review-full__body h4 { font-size: 1.15rem; }
 

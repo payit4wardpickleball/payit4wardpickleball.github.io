@@ -13,7 +13,15 @@ window.P4W_REVIEWS = [
   {
     name: "Vicky H.",
     photo: "",
-    text: `Kai is an amazing coach who meets you where you are, tailoring his instruction to your current skill level and goals. He is encouraging, enthusiastic, patient, and never judgmental. On top of that, he's a lot of fun to work with, which makes every lesson enjoyable.`
+    text: `Kai Chen has helped my pickleball game grow in ways I couldn’t have achieved on my own. Before working with him, my game relied almost entirely on power. He taught me how to slow the game down, play more strategically, and neutralize opponents who also rely on power.
+
+What really sets Kai apart is that he doesn’t just improve the physical aspects of your game—he also helps strengthen the mental side, which is just as important. He completely changed the way I think about and approach pickleball.
+
+Kai is an amazing coach who meets you where you are, tailoring his instruction to your current skill level and goals. He is encouraging, enthusiastic, patient, and never judgmental. On top of that, he’s a lot of fun to work with, which makes every lesson enjoyable.
+
+He has had a major impact on my transition game and my confidence at the net, and I’ve seen significant improvement because of his coaching. I absolutely plan to continue working with him in the future.
+
+Kai has earned every one of his 5 stars. I highly recommend him to anyone looking to take their pickleball game to the next level.`
   },
   {
     name: "Larry L.",
