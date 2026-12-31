@@ -59,19 +59,11 @@ about 500 KB each so pages stay fast.
 <img src="assets/img/coach-kai.jpg" alt="Coach Kai Chen on the court">
 ```
 
-### 3. Fill in the Venmo / Zelle handles
+### 3. The Venmo donation details
 
-Lessons are free; the site asks people to pay it forward instead. On
-`programs.html`, the "A donation" card currently shows **placeholders**:
-
-```html
-<li>Venmo: <span class="handle">@add-handle-here</span></li>
-<li>Zelle: <span class="handle">add phone or email here</span></li>
-```
-
-Replace the text inside each `<span class="handle">`. If Kai would rather keep
-his payment details off a public page, delete those two `<li>` lines and tell
-people to ask him directly instead.
+The "A donation" card on `programs.html` shows a Venmo QR code
+(`assets/img/venmo-qr.png`) and the handle `@Caiyan-Chen-4`. If the account ever
+changes, replace the image and update the handle and link next to it.
 
 ### 4. Edit the 5-question assessment
 

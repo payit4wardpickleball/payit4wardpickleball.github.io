@@ -1164,17 +1164,24 @@ a.contact-card:hover { border-color: var(--blue); box-shadow: var(--shadow-md); 
 }
 .give__icon--blue { background: var(--blue); }
 
-/* a payment handle that hasn't been filled in yet */
-.handle {
-  display: inline-block;
-  font-family: inherit;
-  font-size: .9rem;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: var(--paper-2);
-  border: 1px dashed var(--muted);
-  color: var(--body);
+/* Venmo QR code, also a link for people already on their phone */
+.venmo {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  margin: 16px auto;
+  padding: 10px 10px 14px;
+  border: 2px solid var(--blue);
+  border-radius: var(--r-md);
+  background: #fff;
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
 }
+.venmo img { width: 100%; height: auto; margin-bottom: 8px; }
+.venmo span { font-size: .92rem; text-decoration: underline; text-underline-offset: 3px; }
+.venmo:hover { border-color: var(--blue-deep); }
+.venmo:focus-visible { outline: 3px solid var(--blue-deep); outline-offset: 3px; }
 
 /* ==========================================================================
    Self-assessment quiz
