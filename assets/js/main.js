@@ -401,6 +401,41 @@
   })();
 
   /* ================================================================
+     4c. FIVE-STEP MENU on the homepage: marks the step on screen
+     ================================================================ */
+  (function steps() {
+    var list = $(".steps__nav ol");
+    if (!list) return;
+    var links = $$("a", list);
+    var current = null, waiting = false;
+
+    function update() {
+      waiting = false;
+      var line = window.innerHeight * 0.4, now = links[0];
+      links.forEach(function (a) {
+        var target = document.getElementById(a.getAttribute("href").slice(1));
+        if (target && target.getBoundingClientRect().top <= line) now = a;
+      });
+      /* the last section can be too short to reach the line */
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        now = links[links.length - 1];
+      }
+      if (now === current) return;
+      if (current) current.removeAttribute("aria-current");
+      current = now;
+      now.setAttribute("aria-current", "true");
+      if (list.scrollWidth > list.clientWidth) {
+        list.scrollTo({ left: now.offsetLeft - (list.clientWidth - now.offsetWidth) / 2, behavior: "smooth" });
+      }
+    }
+    window.addEventListener("scroll", function () {
+      if (!waiting) { waiting = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  })();
+
+  /* ================================================================
      5. SCROLL REVEAL
      ================================================================ */
   (function reveal() {

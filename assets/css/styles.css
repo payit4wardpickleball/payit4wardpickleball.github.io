@@ -348,7 +348,6 @@ strong { color: var(--ink); }
 .hero {
   position: relative;
   overflow: hidden;
-  background: #fff;
   padding-block: clamp(48px, 7vw, 88px);
 }
 
@@ -450,7 +449,6 @@ strong { color: var(--ink); }
 
 /* ---------- Compact hero for interior pages ------------------------------ */
 .pagehero {
-  background: #fff;
   padding-block: clamp(48px, 6vw, 76px) 0;
   text-align: center;
 }
@@ -1419,3 +1417,93 @@ a.contact-card:hover { border-color: var(--blue); box-shadow: var(--shadow-md); 
 /* keep the photo frame visible on a blue section */
 .section--blue .split__media { background: #fff; }
 .section--blue .split__media .ph { background: #fff; }
+
+/* ==========================================================================
+   Five-step menu on the homepage: a column on the left on computers,
+   a swipeable row under the header on phones and tablets
+   ========================================================================== */
+.steps { display: grid; grid-template-columns: 232px minmax(0, 1fr); }
+.steps__body { min-width: 0; }
+.steps__nav { border-right: 1px solid var(--paper-3); }
+.steps__nav ol {
+  position: sticky;
+  top: calc(var(--nav-h) + 28px);
+  margin: 0;
+  padding: 28px 16px;
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  gap: 6px;
+}
+.steps__nav a {
+  counter-increment: step;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 7px 12px;
+  border-radius: var(--r-md);
+  color: var(--ink);
+  font-size: .95rem;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.steps__nav a::before {
+  content: counter(step);
+  flex: 0 0 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--blue-soft);
+  font-size: .9rem;
+}
+.steps__nav a:hover { background: var(--blue-soft); }
+.steps__nav a[aria-current] { background: var(--blue-soft); }
+.steps__nav a[aria-current]::before { background: var(--yellow); }
+.steps__nav a:focus-visible { outline: 3px solid var(--blue-deep); outline-offset: -3px; }
+
+@media (max-width: 1000px) {
+  .steps { display: block; }
+  .steps__nav {
+    position: sticky;
+    top: var(--nav-h);
+    z-index: 40;
+    background: #fff;
+    border-right: 0;
+    border-bottom: 1px solid var(--paper-3);
+  }
+  .steps__nav ol {
+    position: static;
+    display: flex;
+    gap: 4px;
+    padding: 6px 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .steps__nav ol::-webkit-scrollbar { display: none; }
+  .steps__nav li { flex: 0 0 auto; }
+  .steps__nav a { gap: 8px; min-height: 44px; padding: 5px 12px 5px 6px; white-space: nowrap; }
+  .steps__body section { scroll-margin-top: 58px; }
+}
+
+/* four cards: two rows of two beside the menu */
+@media (min-width: 641px) { #why-kai .grid { grid-template-columns: 1fr 1fr; } }
+
+/* ==========================================================================
+   Page background: a soft grey swirl that stays put behind every white area.
+   It is a fixed layer, not background-attachment, because iPhones ignore that.
+   ========================================================================== */
+html { background: #fff; }
+body { background: transparent; }
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  background: url("../img/background.jpg?v=1") center / cover no-repeat;
+  pointer-events: none;
+}
