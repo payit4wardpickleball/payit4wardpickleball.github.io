@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Pay It 4Ward Pickleball Academy — site scripts
+   Pay It 4Ward Pickleball Coaching — site scripts
    Preloader · navigation · photo carousel · gallery grid · reveal · form
    ========================================================================== */
 (function () {
