@@ -824,6 +824,18 @@ strong { color: var(--ink); }
   place-items: center;
 }
 .split__media img { width: 100%; height: 100%; object-fit: cover; }
+/* small picture sitting in front of the photo, along the bottom */
+.split__media .split__inset {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  width: min(74%, 340px);
+  height: auto;
+  transform: translateX(-50%);
+  border: 4px solid #fff;
+  border-radius: var(--r-xl);
+  box-shadow: 0 10px 28px rgba(34, 49, 63, .35);
+}
 .split__media .ph {
   text-align: center;
   color: var(--muted);
