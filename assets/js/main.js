@@ -104,6 +104,7 @@
         var img = document.createElement("img");
         img.src = photo.src;
         img.alt = photo.alt || "";
+        if (photo.focus) img.style.objectPosition = photo.focus;
         img.loading = i === 0 ? "eager" : "lazy";
         img.decoding = "async";
         slide.appendChild(img);
@@ -232,6 +233,7 @@
       var img = document.createElement("img");
       img.src = photo.src;
       img.alt = photo.alt || "";
+      if (photo.focus) img.style.objectPosition = photo.focus;
       img.loading = "lazy";
       img.decoding = "async";
       fig.appendChild(img);

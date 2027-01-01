@@ -911,7 +911,7 @@ strong { color: var(--ink); }
 .gallery-grid {
   display: grid;
   gap: 16px;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
 }
 .gallery-grid figure {
   margin: 0;
@@ -924,7 +924,7 @@ strong { color: var(--ink); }
   place-items: center;
   border: 1px solid var(--paper-3);
 }
-.gallery-grid figure img { width: 100%; height: 100%; object-fit: cover; }
+.gallery-grid figure img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
 .gallery-grid figcaption {
   color: var(--muted);
   font-size: .85rem;
